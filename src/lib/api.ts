@@ -9,7 +9,7 @@ export type RunOptions = {
   onStep?: (step: Step, partial: Trace) => void;
 };
 
-const MODEL_FALLBACK = 'gemini-3.1-flash-lite';
+const MODEL_FALLBACK = 'gemini-3.5-flash-lite';
 
 export async function runAgent(task: string, opts: RunOptions): Promise<Trace> {
   const id = `tr-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 5)}`;

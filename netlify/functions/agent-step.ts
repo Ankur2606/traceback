@@ -63,7 +63,7 @@ export default async function handler(req: Request): Promise<Response> {
       usage,
       costUsd: costUsd(usage.inTok, usage.outTok),
       done: calls.length === 0,
-      model: model || process.env.GEMINI_MODEL || 'gemini-3.1-flash-lite',
+      model: model || process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
     });
   } catch (err: any) {
     const msg = String(err?.message || err);

@@ -15,7 +15,7 @@ export default function Console({ state, update }: Props) {
   const [error, setError] = useState<string | null>(null);
   const [open, setOpen] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
-  const [model, setModel] = useState(state.model || 'gemini-3.1-flash-lite');
+  const [model, setModel] = useState(state.model || 'gemini-3.5-flash-lite');
   const [policy, setPolicy] = useState(state.policy || 'v1');
   const stageRef = useRef<HTMLDivElement>(null);
 
@@ -173,7 +173,7 @@ export default function Console({ state, update }: Props) {
           <div className="panel" style={{ padding: 28 }}>
             <h4>What you are looking at</h4>
             <div className="body" style={{ maxWidth: 620 }}>
-              The left column runs a support agent against ten real customer messages. Pick one. The trace fills in live,
+              The list runs a support agent against ten real customer messages. Pick one. The trace fills in live,
               then the autopsy runs: deterministic checks first, then a model pass that has to cite steps that exist.
             </div>
           </div>

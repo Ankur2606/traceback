@@ -13,7 +13,7 @@ export default function Suite({ state, update }: Props) {
   const [progress, setProgress] = useState({ done: 0, total: 0 });
   const [error, setError] = useState<string | null>(null);
   const [compare, setCompare] = useState<[string, string]>(['', '']);
-  const [model, setModel] = useState(state.model || 'gemini-3.1-flash-lite');
+  const [model, setModel] = useState(state.model || 'gemini-3.5-flash-lite');
 
   const keys = Object.keys(state.results);
 

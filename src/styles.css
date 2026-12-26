@@ -266,6 +266,11 @@ pre.code .g { color: var(--accent); }
 
 @media (max-width: 1080px) {
   .console { grid-template-columns: 1fr; }
+  .rail { display: flex; gap: 14px; overflow-x: auto; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .rail-section { flex: 0 0 auto; display: flex; flex-direction: row; align-items: stretch; gap: 8px; }
+  .rail-section + .rail-section { margin-top: 0; }
+  .rail h4 { display: none; }
+  .rail-item { min-width: 210px; margin-bottom: 0; }
   .rail, .stage, .side { max-height: none; border: none; }
   .rail { border-bottom: 1px solid var(--line); }
   .side { border-top: 1px solid var(--line); }

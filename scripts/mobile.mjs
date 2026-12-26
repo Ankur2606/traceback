@@ -1,0 +1,14 @@
+import { chromium, devices } from 'playwright';
+const b = await chromium.launch();
+const ctx = await b.newContext({ ...devices['iPhone 13'] });
+const p = await ctx.newPage();
+await p.goto('http://localhost:5173/#/console', { waitUntil: 'networkidle' });
+await p.waitForTimeout(800);
+await p.getByRole('button', { name: /Refund above approval limit/ }).click();
+await p.waitForSelector('.fixbox', { timeout: 90000 });
+await p.waitForTimeout(1200);
+await p.screenshot({ path: '/tmp/shots/m-console.png', fullPage: false });
+await p.goto('http://localhost:5173/#/', { waitUntil: 'networkidle' });
+await p.waitForTimeout(1000);
+await p.screenshot({ path: '/tmp/shots/m-landing.png' });
+await ctx.close(); await b.close(); console.log('ok');
