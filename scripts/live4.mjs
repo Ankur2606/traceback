@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const c = await b.newContext({ viewport: { width: 1440, height: 900 } });
+const p = await c.newPage();
+await p.goto('https://traceback-ankur2606.netlify.app/#/console', { waitUntil: 'networkidle' });
+await p.waitForTimeout(1500);
+await p.locator('.rail-item', { hasText: 'ORD-1055' }).first().click();
+await p.waitForSelector('.fixbox', { timeout: 60000 });
+const side = await p.locator('.side').innerText();
+console.log('LIVE AUTOPSEY:', side.split('\n').slice(0, 6).join(' | ').slice(0, 300));
+await p.screenshot({ path: '/tmp/shots/live-recorded.png' });
+await c.close(); await b.close(); console.log('ok');

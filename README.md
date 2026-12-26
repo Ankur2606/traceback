@@ -3,7 +3,11 @@
 **The QA console for AI agents.** A failed agent run goes in. Traceback finds the step that made the failure
 inevitable, proves it with the trace, turns it into a regression test, and gates the next change on that suite.
 
-Live: _(deployment link goes here)_ · Demo video: `public/traceback-demo.mp4` (72s, captioned) · Built solo for **AI Agent Hackathon 2026** (Cosmicraft Labs).
+**Live: https://traceback-ankur2606.netlify.app** · Demo video: [`public/traceback-demo.mp4`](public/traceback-demo.mp4) (72s, captioned) · Built solo for **AI Agent Hackathon 2026** (Cosmicraft Labs).
+
+Open the console, pick a scenario, and the agent runs live. Every scenario in the rail is a real customer message against
+a real support agent. If a live run happens to behave, the **Recorded** section holds runs captured on 26 Dec 2026,
+stored verbatim, so the analysis can always be inspected.
 
 ---
 
