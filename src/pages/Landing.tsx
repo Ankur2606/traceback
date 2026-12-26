@@ -25,6 +25,7 @@ export default function Landing() {
             <div className="hero-actions">
               <a className="btn primary" href="#/console">Open the console</a>
               <a className="btn ghost" href="#/suite">See the suite</a>
+              <a className="btn ghost" href="/traceback-demo.mp4" target="_blank" rel="noreferrer">Watch the 72s demo</a>
             </div>
             <div className="hero-note">
               Runs against a real support agent, real tools and a live model. No canned traces.
