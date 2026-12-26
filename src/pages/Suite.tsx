@@ -44,7 +44,7 @@ export default function Suite({ state, update }: Props) {
         break;
       }
       setProgress({ done: results.length, total: state.cases.length });
-      await new Promise((r) => setTimeout(r, 1200));
+      await new Promise((r) => setTimeout(r, 2000));
       update((s) => ({ ...s, results: { ...s.results, [label]: [...results] } }));
     }
     setRunning(null);
@@ -96,7 +96,7 @@ export default function Suite({ state, update }: Props) {
           <div className="bar" style={{ height: 6 }}>
             <i style={{ width: `${(progress.done / Math.max(1, progress.total)) * 100}%` }} />
           </div>
-          <div className="body" style={{ marginTop: 8 }}>Each case runs the agent end to end with real tool calls. This takes about a second per step.</div>
+          <div className="body" style={{ marginTop: 8 }}>Each case runs the agent end to end with real tool calls. About two minutes for all ten, paced because the free model tier is rate limited.</div>
         </div>
       )}
 
