@@ -10,6 +10,7 @@ if (fs.existsSync('.env')) {
 }
 
 const vite = await createViteServer({ server: { middlewareMode: true }, appType: 'spa' });
+const ALLOWED = new Set(['/api/agent-step', '/api/analyze']);
 const routes = {
   '/api/agent-step': '/netlify/functions/agent-step.ts',
   '/api/analyze': '/netlify/functions/analyze.ts',
@@ -17,7 +18,7 @@ const routes = {
 
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
-  const target = routes[url.pathname];
+  const target = ALLOWED.has(url.pathname) ? routes[url.pathname] : undefined;
   if (target) {
     let body = '';
     for await (const chunk of req) body += chunk;
