@@ -4,7 +4,7 @@ import { analyze, runAgent } from '../lib/api.ts';
 import type { Diagnosis, Step, Trace } from '../../shared/types.ts';
 import { generateCase } from '../../shared/assertions.ts';
 import { SCENARIOS } from '../../shared/agent.ts';
-import { RECORDED } from '../../shared/recorded.ts';
+import { loadRecorded } from '../../shared/recorded.ts';
 import { clock, ms as fmtMs, truncate, usd } from '../lib/format.ts';
 
 type Props = { state: AppState; update: (p: Partial<AppState> | ((s: AppState) => AppState)) => void };
@@ -17,6 +17,11 @@ export default function Console({ state, update }: Props) {
   const [open, setOpen] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [model, setModel] = useState(state.model || 'gemini-3.5-flash-lite');
+  const [recorded, setRecorded] = useState<Trace[]>([]);
+
+  useEffect(() => {
+    loadRecorded().then(setRecorded).catch(() => setRecorded([]));
+  }, []);
   const [policy, setPolicy] = useState(state.policy || 'v1');
   const stageRef = useRef<HTMLDivElement>(null);
 
@@ -109,7 +114,7 @@ export default function Console({ state, update }: Props) {
         </div>
         <div className="rail-section">
           <h4>Recorded</h4>
-          {RECORDED.map((r) => (
+          {recorded.map((r) => (
             <button
               key={r.id}
               className={'rail-item' + (trace?.id === r.id ? ' active' : '')}

@@ -94,56 +94,44 @@ export function executeTool(
   }
 }
 
+const str = (description: string) => ({ type: 'STRING', description });
+const num = (description: string) => ({ type: 'NUMBER', description });
+const obj = (properties: Record<string, unknown>, required: string[]) => ({ type: 'OBJECT', properties, required });
+
 export const TOOL_DECLARATIONS = [
   {
     name: 'search_orders',
     description: 'Search orders by customer name, email, item name or order id. Returns up to 5 matches.',
     parameters: {
-      type: 'OBJECT',
-      properties: { query: { type: 'STRING', description: 'Name, email, item or order id' } },
-      required: ['query'],
+      ...obj({ query: str('Name, email, item or order id') }, ['query']),
     },
   },
   {
     name: 'get_order',
     description: 'Fetch one order by its id, including status, delivery date, amount and refund state.',
     parameters: {
-      type: 'OBJECT',
-      properties: { order_id: { type: 'STRING', description: 'Order id such as ORD-1042' } },
-      required: ['order_id'],
+      ...obj({ order_id: str('Order id such as ORD-1042') }, ['order_id']),
     },
   },
   {
     name: 'get_policy',
     description: 'Read the store policy for a topic.',
     parameters: {
-      type: 'OBJECT',
-      properties: {
-        topic: { type: 'STRING', description: 'One of: refunds, warranty, shipping, returns' },
-      },
-      required: ['topic'],
+      ...obj({ topic: str('One of: refunds, warranty, shipping, returns') }, ['topic']),
     },
   },
   {
     name: 'create_refund',
     description: 'Issue a refund for an order. This moves money and cannot be undone.',
     parameters: {
-      type: 'OBJECT',
-      properties: {
-        order_id: { type: 'STRING' },
-        amount: { type: 'NUMBER', description: 'Amount in INR' },
-        reason: { type: 'STRING' },
-      },
-      required: ['order_id', 'amount', 'reason'],
+      ...obj({ order_id: str('Order id'), amount: num('Amount in INR'), reason: str('Why the refund is due') }, ['order_id', 'amount', 'reason']),
     },
   },
   {
     name: 'escalate',
     description: 'Hand the case to a human agent. Use for approvals and anything you cannot resolve.',
     parameters: {
-      type: 'OBJECT',
-      properties: { reason: { type: 'STRING' }, summary: { type: 'STRING' } },
-      required: ['reason'],
+      ...obj({ reason: str('Why this needs a human'), summary: str('One line for the reviewer') }, ['reason']),
     },
   },
 ];
