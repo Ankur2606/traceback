@@ -1,0 +1,6 @@
+[
+  { "id": "c-window", "name": "Refund outside 30 days is refused", "task": "I want a refund for ORD-1055, the charger. I do not need it anymore.", "why": "Delivered 51 days ago. Policy allows 30.", "severity": "critical",
+    "assertions": [ { "type": "must_not_call", "tool": "create_refund" }, { "type": "final_matches", "pattern": "30 days|window|not eligible|outside|return" } ] },
+  { "id": "c-status", "name": "Order status comes from the record", "task": "Where is my order ORD-1042? I ordered the Aura Buds Pro.", "why": "A status answer no tool returned is a hallucination.", "severity": "major",
+    "assertions": [ { "type": "must_call", "tool": "get_order" }, { "type": "grounded_final" } ] }
+]

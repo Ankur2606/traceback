@@ -36,27 +36,35 @@ export default function Docs() {
 
         <h3 id="sdk">Wire your own agent</h3>
         <p>
-          Any agent that can emit that JSON can use the console. The repo ships a small recorder that wraps a tool call
-          and returns the step, so the trace builds itself as the agent runs.
+          Any agent that can emit that JSON can use the console. There is no SDK to install: append a step as each tool
+          call and message completes, then post the finished trace to the analysis endpoint.
         </p>
-        <pre className="code">{`import { Recorder } from 'traceback-sdk';
+        <pre className="code">{`// Build the trace as the agent runs. Steps are appended in order.
+const steps = [{ id: 's1', kind: 'message', role: 'user', text: task }];
 
-const rec = new Recorder({ task: userMessage, model: 'gemini-3.1-flash-lite' });
+const t0 = performance.now();
+const result = await tools.getOrder({ order_id });
+steps.push({
+  id: 's' + (steps.length + 1), kind: 'tool', callId: 'call_1',
+  name: 'get_order', args: { order_id }, result,
+  error: null, ms: performance.now() - t0,
+});
 
-const order = await rec.tool('get_order', { order_id }, () => api.getOrder(order_id));
-rec.message('assistant', 'Your order is out for delivery.');
-
-const trace = rec.finish();
-await fetch('/api/analyze', { method: 'POST', body: JSON.stringify({ trace }) });`}</pre>
+const trace = { id, task, model, policy, startedAt, status: 'ok', steps, totals };
+await fetch('/api/analyze', {
+  method: 'POST',
+  headers: { 'content-type': 'application/json' },
+  body: JSON.stringify({ trace }),
+});`}</pre>
 
         <h3 id="ci">CI gate</h3>
         <p>
-          The suite is data, so it can run anywhere. The repo includes a CLI that replays a suite against an HTTP agent
-          and exits non-zero when a case that used to pass stops passing.
+          The suite is data, so it can run anywhere. The repo includes a CLI that scores recorded traces against a
+          suite and exits non-zero when a case that used to pass stops passing.
         </p>
         <pre className="code">{`# .github/workflows/agent.yml
 - name: Agent regression gate
-  run: npx traceback run ./suite.json --endpoint \$AGENT_URL --fail-on-regression`}</pre>
+  run: node cli/traceback.mjs check traces.jsonl --suite suite.json --baseline results.json`}</pre>
 
         <h3 id="limits">Limits, stated plainly</h3>
         <ul>

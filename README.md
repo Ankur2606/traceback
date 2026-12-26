@@ -79,6 +79,16 @@ echo 'GEMINI_API_KEY=your-key' > .env      # server side only
 node server.mjs                            # http://localhost:5173
 ```
 
+Score recorded traces from the command line, no server needed:
+
+```bash
+node cli/traceback.mjs check cli/example-traces.jsonl --suite cli/suite.json     # 1/1, exit 0
+node cli/traceback.mjs check cli/example-regression.jsonl --suite cli/suite.json # fails, exit 1
+```
+
+That is the CI gate: a trace file and a suite, a non-zero exit when a case that used to pass stops passing
+(`--baseline results.json` for the strict comparison).
+
 Suite from the command line (server running):
 
 ```bash
