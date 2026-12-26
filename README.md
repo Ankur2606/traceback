@@ -3,7 +3,7 @@
 **The QA console for AI agents.** A failed agent run goes in. Traceback finds the step that made the failure
 inevitable, proves it with the trace, turns it into a regression test, and gates the next change on that suite.
 
-Live: _(deployment link goes here)_ · Demo video: _(link)_ · Built solo for **AI Agent Hackathon 2026** (Cosmicraft Labs).
+Live: _(deployment link goes here)_ · Demo video: `public/traceback-demo.mp4` (72s, captioned) · Built solo for **AI Agent Hackathon 2026** (Cosmicraft Labs).
 
 ---
 
