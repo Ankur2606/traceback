@@ -1,0 +1,19 @@
+name: deploy
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - run: npm run build
+      - name: Set model key on the site
+        run: npx --yes netlify-cli@17.38.1 env:set GEMINI_API_KEY "${{ secrets.GEMINI_API_KEY }}" --site=${{ secrets.NETLIFY_SITE_ID }} --context production --auth=${{ secrets.NETLIFY_AUTH_TOKEN }}
+      - name: Deploy with functions
+        run: npx --yes netlify-cli@17.38.1 deploy --prod --dir=dist --functions=netlify/functions --site=${{ secrets.NETLIFY_SITE_ID }} --auth=${{ secrets.NETLIFY_AUTH_TOKEN }} --message "ci ${{ github.sha }}"

@@ -40,7 +40,13 @@ export async function runAgent(task: string, opts: RunOptions): Promise<Trace> {
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ model: opts.model, policy: opts.policy, extra: opts.extra, contents, ledger, key: opts.key, guards: opts.guards }),
     });
-    const data = await res.json();
+    const raw = await res.text();
+    let data: any;
+    try {
+      data = JSON.parse(raw);
+    } catch {
+      throw new Error('The demo API is not reachable on this deployment. Run it locally with node server.mjs, or paste your own key below.');
+    }
     if (!res.ok) throw new Error(data?.error || `request failed (${res.status})`);
 
     if (data.text) {
@@ -88,7 +94,13 @@ export async function analyze(trace: Trace, key?: string): Promise<Diagnosis> {
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ trace, key }),
   });
-  const data = await res.json();
+  const raw = await res.text();
+  let data: any;
+  try {
+    data = JSON.parse(raw);
+  } catch {
+    throw new Error('The analysis endpoint is not reachable on this deployment.');
+  }
   if (!res.ok) throw new Error(data?.error || `analysis failed (${res.status})`);
   return data as Diagnosis;
 }
