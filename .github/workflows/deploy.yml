@@ -16,9 +16,11 @@ jobs:
           node-version: 20
       - run: npm ci
       - run: npm run build
+      - name: Install the deploy CLI
+        run: npm install -g netlify-cli@17.38.1 --ignore-scripts --no-audit --no-fund
       - name: Link the site
-        run: npx --yes netlify-cli@17.38.1 link --id "$SITE_ID"
+        run: netlify link --id "$SITE_ID"
       - name: Set the model key on the site
-        run: npx --yes netlify-cli@17.38.1 env:set GEMINI_API_KEY "${{ secrets.GEMINI_API_KEY }}" --context production
+        run: netlify env:set GEMINI_API_KEY "${{ secrets.GEMINI_API_KEY }}" --context production
       - name: Deploy with functions
-        run: npx --yes netlify-cli@17.38.1 deploy --prod --dir=dist --functions=netlify/functions --message "ci ${{ github.sha }}"
+        run: netlify deploy --prod --dir=dist --functions=netlify/functions --message "ci ${{ github.sha }}"

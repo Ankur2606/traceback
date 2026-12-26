@@ -7,3 +7,4 @@ dist
 .DS_Store
 NOTES.md
 scripts/netlify-deploy.py
+.runs

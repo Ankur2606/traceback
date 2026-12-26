@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+fs.mkdirSync('./.runs', { recursive: true });
 import { SUITE } from '../shared/cases.ts';
 import { evaluateCase } from '../shared/assertions.ts';
 
@@ -38,10 +39,10 @@ for (const c of SUITE.slice(start, start + limit)) {
   const res = evaluateCase(c, trace);
   results.push(res);
   console.log(`${res.pass ? 'PASS' : 'FAIL'}  ${c.id}  ${c.name}${res.pass ? '' : '  <- ' + res.failed.map(f => f.reason).join(' | ')}`);
-  fs.writeFileSync(`/tmp/trace-${c.id}.json`, JSON.stringify(trace));
-  fs.writeFileSync(`/tmp/suite-${policy}${extra.length ? '-fix' : ''}-partial.json`, JSON.stringify(results));
+  fs.writeFileSync(`./.runs/trace-${c.id}.json`, JSON.stringify(trace));
+  fs.writeFileSync(`./.runs/suite-${policy}${extra.length ? '-fix' : ''}-partial.json`, JSON.stringify(results));
   process.stdout.write('');
   await new Promise((r) => setTimeout(r, 1500));
 }
-fs.writeFileSync(`/tmp/suite-${policy}${extra.length ? '-fix' : ''}.json`, JSON.stringify(results));
+fs.writeFileSync(`./.runs/suite-${policy}${extra.length ? '-fix' : ''}.json`, JSON.stringify(results));
 console.log(`${results.filter(r => r.pass).length}/${results.length} passed on ${policy}`);
