@@ -181,8 +181,9 @@ export default function Landing() {
       </section>
 
       <footer className="wrap footer">
-        <span>Traceback · built for AI Agent Hackathon 2026</span>
+        <span>Traceback · built by Bhavya Pratap Singh Tomar for AI Agent Hackathon 2026</span>
         <span className="spacer" />
+        <a href="https://github.com/Ankur2606" target="_blank" rel="noreferrer">GitHub</a>
         <a href="#/docs">Docs</a>
         <a href="#/console">Console</a>
         <a href="#/suite">Suite</a>

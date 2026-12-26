@@ -1,0 +1,12 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const ctx = await b.newContext({ viewport: { width: 1280, height: 800 } });
+const p = await ctx.newPage();
+p.on('pageerror', (e) => console.log('PAGE ERROR', e.message));
+await p.goto('http://localhost:4173/#/console', { waitUntil: 'networkidle' });
+await p.getByRole('button', { name: /Outside refund window/ }).click();
+await p.waitForSelector('.fixbox', { timeout: 80000 });
+const root = await p.locator('.panel').first().innerText();
+console.log('ROOT CAUSE:', root.split('\n').slice(0, 4).join(' | '));
+await p.screenshot({ path: '/tmp/shots/prod.png' });
+await ctx.close(); await b.close(); console.log('prod smoke ok');

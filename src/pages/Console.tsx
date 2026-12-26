@@ -281,6 +281,22 @@ export default function Console({ state, update }: Props) {
           </>
         )}
 
+        <details className="panel" style={{ marginTop: 16 }}>
+          <summary style={{ cursor: 'pointer', fontSize: 13, fontWeight: 600 }}>Model key</summary>
+          <div className="body" style={{ marginTop: 8, fontSize: 12.5 }}>
+            This demo runs on the site's own key. If it is rate limited or missing, paste your own Gemini key here; it
+            stays in this browser and is sent only with your runs.
+          </div>
+          <input
+            type="password"
+            value={state.key}
+            placeholder="paste a Gemini API key"
+            onChange={(e) => update({ key: e.target.value })}
+            className="chip"
+            style={{ background: 'var(--panel-2)', width: '100%', marginTop: 8, padding: '6px 8px' }}
+          />
+        </details>
+
         {state.extras.length > 0 && (
           <div className="panel" style={{ marginTop: 16 }}>
             <h4>Prompt additions ({state.extras.length})</h4>
