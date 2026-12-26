@@ -4,6 +4,7 @@ import { analyze, runAgent } from '../lib/api.ts';
 import type { Diagnosis, Step, Trace } from '../../shared/types.ts';
 import { generateCase } from '../../shared/assertions.ts';
 import { SCENARIOS } from '../../shared/agent.ts';
+import { RECORDED } from '../../shared/recorded.ts';
 import { clock, ms as fmtMs, truncate, usd } from '../lib/format.ts';
 
 type Props = { state: AppState; update: (p: Partial<AppState> | ((s: AppState) => AppState)) => void };
@@ -103,6 +104,26 @@ export default function Console({ state, update }: Props) {
             <button key={s.id} className="rail-item" onClick={() => run(s.task, s.label)} disabled={!!busy}>
               {s.label}
               <div className="meta"><span>{s.task.slice(0, 34)}…</span></div>
+            </button>
+          ))}
+        </div>
+        <div className="rail-section">
+          <h4>Recorded</h4>
+          {RECORDED.map((r) => (
+            <button
+              key={r.id}
+              className={'rail-item' + (trace?.id === r.id ? ' active' : '')}
+              disabled={!!busy}
+              onClick={() => {
+                setError(null);
+                setTrace(r);
+                setDiag(null);
+                setBusy('analyze');
+                analyze(r, state.key || undefined).then(setDiag).catch((e) => setError(String(e))).finally(() => setBusy(null));
+              }}
+            >
+              {truncate(r.task, 42)}
+              <div className="meta"><span>recorded run</span><span>{r.steps.length} steps</span></div>
             </button>
           ))}
         </div>

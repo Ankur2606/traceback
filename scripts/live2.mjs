@@ -1,0 +1,13 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const c = await b.newContext({ viewport: { width: 1440, height: 900 } });
+const p = await c.newPage();
+p.on('console', (m) => { if (m.type() === 'error') console.log('CONSOLE', m.text().slice(0, 200)); });
+p.on('pageerror', (e) => console.log('PAGEERROR', e.message.slice(0, 200)));
+const r = await p.goto('https://traceback-ankur2606.netlify.app/#/console', { waitUntil: 'networkidle' });
+console.log('status', r.status());
+await p.waitForTimeout(2500);
+const txt = await p.locator('body').innerText();
+console.log('BODY:', txt.slice(0, 300).replace(/\n/g, ' | '));
+await p.screenshot({ path: '/tmp/shots/live-diag.png' });
+await c.close(); await b.close();
