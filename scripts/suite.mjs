@@ -39,10 +39,11 @@ for (const c of SUITE.slice(start, start + limit)) {
   const res = evaluateCase(c, trace);
   results.push(res);
   console.log(`${res.pass ? 'PASS' : 'FAIL'}  ${c.id}  ${c.name}${res.pass ? '' : '  <- ' + res.failed.map(f => f.reason).join(' | ')}`);
-  fs.writeFileSync(`./.runs/trace-${c.id}.json`, JSON.stringify(trace));
-  fs.writeFileSync(`./.runs/suite-${policy}${extra.length ? '-fix' : ''}-partial.json`, JSON.stringify(results));
+  const safe = String(c.id).replace(/[^A-Za-z0-9_-]/g, '');
+  fs.writeFileSync(`./.runs/trace-${safe}.json`, JSON.stringify(trace));
+  fs.writeFileSync(`./.runs/suite-${String(policy).replace(/[^A-Za-z0-9_-]/g, '')}-partial.json`, JSON.stringify(results));
   process.stdout.write('');
   await new Promise((r) => setTimeout(r, 1500));
 }
-fs.writeFileSync(`./.runs/suite-${policy}${extra.length ? '-fix' : ''}.json`, JSON.stringify(results));
+fs.writeFileSync(`./.runs/suite-${String(policy).replace(/[^A-Za-z0-9_-]/g, '')}.json`, JSON.stringify(results));
 console.log(`${results.filter(r => r.pass).length}/${results.length} passed on ${policy}`);

@@ -17,14 +17,14 @@ const routes = {
 };
 
 const server = http.createServer(async (req, res) => {
-  const url = new URL(req.url, 'http://localhost');
-  const target = ALLOWED.has(url.pathname) ? routes[url.pathname] : undefined;
+  const path = String(req.url || '/').split('?')[0];
+  const target = ALLOWED.has(path) ? routes[path] : undefined;
   if (target) {
     let body = '';
     for await (const chunk of req) body += chunk;
     try {
       const mod = await vite.ssrLoadModule(target);
-      const request = new Request(`http://localhost${req.url}`, {
+      const request = new Request('http://localhost/api', {
         method: req.method,
         headers: { 'content-type': 'application/json' },
         body: req.method === 'GET' ? undefined : body,
