@@ -1,0 +1,16 @@
+import { chromium } from 'playwright';
+const b = await chromium.launch();
+const c = await b.newContext({ viewport: { width: 1440, height: 900 } });
+const p = await c.newPage();
+p.on('pageerror', (e) => console.log('PAGEERROR', e.message.slice(0, 160)));
+await p.goto('https://traceback-ankur2606.netlify.app/#/suite', { waitUntil: 'networkidle' });
+await p.waitForTimeout(1500);
+await p.locator('button', { hasText: 'Run prompt v2' }).first().click();
+await p.waitForTimeout(95000);
+const txt = await p.locator('body').innerText();
+const m = txt.match(/Running (\d+) \/ (\d+)/);
+console.log('PROGRESS', m ? m[0] : 'no progress text');
+const pass = (txt.match(/pass/g) || []).length;
+console.log('pass pills seen:', pass);
+await p.screenshot({ path: '/tmp/shots/live-suite.png' });
+await c.close(); await b.close();
